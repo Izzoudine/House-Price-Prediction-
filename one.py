@@ -26,7 +26,6 @@ for column in columns:
 
 train_df = train_df.drop(to_remove, axis=1)
 
-
 train_df = train_df.select_dtypes(exclude=['object'])
 columns = train_df.drop("SalePrice", axis=1).columns
 X_train = train_df.drop("SalePrice", axis=1).values
@@ -35,6 +34,8 @@ y_new = y_train.reshape(-1, 1)
 
 y_final = imp.fit_transform(y_new)
 X_final = imp.fit_transform(X_train)
+print(type(y_final))
+print(type(X_final))
 
 lasso = Lasso(alpha = 0.1)
 lasso_coef = lasso.fit(X_final, y_final).coef_
